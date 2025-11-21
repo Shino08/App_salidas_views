@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas - Salidas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <header class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white sticky top-0 z-50">
+        <div class="px-4 sm:px-6 py-6">
+            <h1 class="text-2xl sm:text-3xl font-bold mb-2">Estadísticas</h1>
+            <p class="text-white/80 text-sm">Análisis de tus gastos compartidos</p>
+        </div>
+    </header>
+
+    <main class="px-4 sm:px-6 py-6 pb-24">
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
+            <div class="bg-white rounded-2xl shadow-lg p-4 sm:p-5">
+                <div
+                    class="w-12 h-12 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-xl flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                    </svg>
+                </div>
+                <p class="text-xs text-gray-500 mb-1">Total gastado</p>
+                <p class="text-2xl sm:text-3xl font-bold text-gray-800" id="totalGastado">$0</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-4 sm:p-5">
+                <div
+                    class="w-12 h-12 bg-gradient-to-br from-green-100 to-emerald-100 rounded-xl flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                        </path>
+                    </svg>
+                </div>
+                <p class="text-xs text-gray-500 mb-1">Total gastos</p>
+                <p class="text-2xl sm:text-3xl font-bold text-gray-800" id="totalGastos">0</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-4 sm:p-5">
+                <div
+                    class="w-12 h-12 bg-gradient-to-br from-blue-100 to-cyan-100 rounded-xl flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                </div>
+                <p class="text-xs text-gray-500 mb-1">Salidas activas</p>
+                <p class="text-2xl sm:text-3xl font-bold text-gray-800" id="salidasActivas">0</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-4 sm:p-5">
+                <div
+                    class="w-12 h-12 bg-gradient-to-br from-orange-100 to-pink-100 rounded-xl flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+                <p class="text-xs text-gray-500 mb-1">Promedio/salida</p>
+                <p class="text-2xl sm:text-3xl font-bold text-gray-800" id="promedioSalida">$0</p>
+            </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="bg-white rounded-2xl shadow-lg p-5 sm:p-6 mb-6">
+            <h2 class="text-lg sm:text-xl font-bold text-gray-800 mb-4">Gastos por categoría</h2>
+            <div id="categoriesContainer" class="space-y-3">
+                <!-- Categories will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-2xl shadow-lg p-5 sm:p-6 mb-6">
+            <h2 class="text-lg sm:text-xl font-bold text-gray-800 mb-4">Actividad reciente</h2>
+            <div id="activityContainer" class="space-y-3">
+                <!-- Activity will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Top Spenders -->
+        <div class="bg-white rounded-2xl shadow-lg p-5 sm:p-6">
+            <h2 class="text-lg sm:text-xl font-bold text-gray-800 mb-4">Quién más ha pagado</h2>
+            <div id="topSpendersContainer" class="space-y-3">
+                <!-- Top spenders will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 sm:px-6 py-3 shadow-lg z-30">
+        <div class="flex items-center justify-around max-w-lg mx-auto">
+            <a href="dashboard.html"
+                class="flex flex-col items-center gap-1 text-gray-400 hover:text-gray-600 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                    </path>
+                </svg>
+                <span class="text-xs font-medium">Inicio</span>
+            </a>
+            <a href="historial.html"
+                class="flex flex-col items-center gap-1 text-gray-400 hover:text-gray-600 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span class="text-xs font-medium">Historial</span>
+            </a>
+            <a href="crear-salida.html" class="flex flex-col items-center -mt-6">
+                <div
+                    class="w-14 h-14 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full flex items-center justify-center shadow-xl">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </div>
+                <span class="text-xs font-medium text-gray-600 mt-1">Crear</span>
+            </a>
+            <a href="estadisticas.html" class="flex flex-col items-center gap-1 text-indigo-600">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                    </path>
+                </svg>
+                <span class="text-xs font-medium">Stats</span>
+            </a>
+            <a href="perfil.html"
+                class="flex flex-col items-center gap-1 text-gray-400 hover:text-gray-600 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+                <span class="text-xs font-medium">Perfil</span>
+            </a>
+        </div>
+    </nav>
+
+    <script src="app.js"></script>
+    <script>
+        function loadEstadisticas() {
+            const salidas = app.getSalidas();
+            const salidasActivas = salidas.filter(s => s.estado === 'activa');
+
+            let totalGastado = 0;
+            let totalGastos = 0;
+            const categorias = {};
+            const pagadores = {};
+
+            salidas.forEach(salida => {
+                const balance = app.calculateBalance(salida.id);
+                totalGastado += balance.totalGastado;
+                totalGastos += salida.gastos.length;
+
+                salida.gastos.forEach(gasto => {
+                    // Count by category
+                    if (!categorias[gasto.categoria]) {
+                        categorias[gasto.categoria] = 0;
+                    }
+                    categorias[gasto.categoria] += gasto.monto;
+
+                    // Count by payer
+                    const pagador = salida.miembros.find(m => m.id === gasto.pagadoPor);
+                    if (pagador) {
+                        if (!pagadores[pagador.nombre]) {
+                            pagadores[pagador.nombre] = { nombre: pagador.nombre, total: 0, avatar: pagador.avatar, color: pagador.color };
+                        }
+                        pagadores[pagador.nombre].total += gasto.monto;
+                    }
+                });
+            });
+
+            // Update stats
+            document.getElementById('totalGastado').textContent = `$${totalGastado.toFixed(2)}`;
+            document.getElementById('totalGastos').textContent = totalGastos;
+            document.getElementById('salidasActivas').textContent = salidasActivas.length;
+            document.getElementById('promedioSalida').textContent = salidas.length > 0 ? `$${(totalGastado / salidas.length).toFixed(2)}` : '$0';
+
+            // Load categories
+            loadCategories(categorias, totalGastado);
+
+            // Load top spenders
+            loadTopSpenders(pagadores);
+
+            // Load recent activity
+            loadRecentActivity(salidas);
+        }
+
+        function loadCategories(categorias, total) {
+            const container = document.getElementById('categoriesContainer');
+            const categoryIcons = {
+                comida: '🍕',
+                transporte: '🚗',
+                alojamiento: '🏨',
+                entretenimiento: '🎬',
+                compras: '🛍️',
+                otro: '➕'
+            };
+
+            const sorted = Object.entries(categorias).sort((a, b) => b[1] - a[1]);
+
+            container.innerHTML = sorted.map(([cat, monto]) => {
+                const porcentaje = total > 0 ? (monto / total * 100) : 0;
+                return `
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">${categoryIcons[cat] || '➕'}</span>
+                                <span class="font-medium text-gray-800 capitalize">${cat}</span>
+                            </div>
+                            <span class="font-bold text-gray-800">$${monto.toFixed(2)}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 h-2 rounded-full transition-all duration-500" style="width: ${porcentaje}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function loadTopSpenders(pagadores) {
+            const container = document.getElementById('topSpendersContainer');
+            const sorted = Object.values(pagadores).sort((a, b) => b.total - a.total).slice(0, 5);
+
+            container.innerHTML = sorted.map((pagador, index) => `
+                <div class="flex items-center gap-4">
+                    <div class="w-8 h-8 bg-gradient-to-br ${pagador.color} rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
+                        ${pagador.avatar}
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">${pagador.nombre}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-gray-800">$${pagador.total.toFixed(2)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadRecentActivity(salidas) {
+            const container = document.getElementById('activityContainer');
+            const allGastos = [];
+
+            salidas.forEach(salida => {
+                salida.gastos.forEach(gasto => {
+                    const pagador = salida.miembros.find(m => m.id === gasto.pagadoPor);
+                    allGastos.push({
+                        ...gasto,
+                        salidaNombre: salida.nombre,
+                        pagadorNombre: pagador ? pagador.nombre : 'Desconocido'
+                    });
+                });
+            });
+
+            const recent = allGastos.sort((a, b) => new Date(b.fecha) - new Date(a.fecha)).slice(0, 5);
+
+            container.innerHTML = recent.map(gasto => {
+                const fecha = new Date(gasto.fecha);
+                const fechaStr = fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+
+                return `
+                    <div class="flex items-center gap-3 pb-3 border-b border-gray-100 last:border-0">
+                        <div class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-semibold text-gray-800 text-sm truncate">${gasto.descripcion}</p>
+                            <p class="text-xs text-gray-500">${gasto.pagadorNombre} • ${fechaStr}</p>
+                        </div>
+                        <p class="font-bold text-gray-800">$${gasto.monto.toFixed(2)}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', loadEstadisticas);
+    </script>
+</body>
+
+</html>

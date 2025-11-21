@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salidas v2 - Galería de Vistas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+    <header class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-8 sm:py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center gap-4 mb-4">
+                <div
+                    class="w-12 h-12 sm:w-16 sm:h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center">
+                    <svg class="w-7 h-7 sm:w-10 sm:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-3xl sm:text-4xl font-bold">Salidas v2</h1>
+                    <p class="text-white/90 text-sm sm:text-lg">Aplicación Completa y Funcional</p>
+                </div>
+            </div>
+            <p class="text-white/80 max-w-2xl text-sm sm:text-base">
+                Versión mejorada con funcionalidad completa simulada, modales interactivos y diseño totalmente
+                responsive.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <!-- Project Stats -->
+        <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Estadísticas del proyecto</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-800 mb-1">12</p>
+                    <p class="text-sm text-gray-600">Vistas HTML</p>
+                </div>
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-green-100 to-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-800 mb-1">100%</p>
+                    <p class="text-sm text-gray-600">Funcional</p>
+                </div>
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-blue-100 to-cyan-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-800 mb-1">100%</p>
+                    <p class="text-sm text-gray-600">Responsive</p>
+                </div>
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-orange-100 to-pink-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
+                            </path>
+                        </svg>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-800 mb-1">0</p>
+                    <p class="text-sm text-gray-600">Modales</p>
+                </div>
+            </div>
+        </div><!-- Views Gallery -->
+        <div class="mb-8">
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-6">🎯 Vistas Principales</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <a href="index.html" target="_blank"
+                    class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div
+                        class="bg-gradient-to-br from-indigo-50 to-purple-50 p-8 flex items-center justify-center h-32 sm:h-48">
+                        <div class="text-4xl sm:text-6xl">👋</div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3
+                            class="text-base sm:text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">
+                            Bienvenida</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-4">Pantalla inicial con modal de login funcional
+                        </p>
+                        <div class="flex items-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm">
+                            <span>Abrir vista</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="dashboard.html" target="_blank"
+                    class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div
+                        class="bg-gradient-to-br from-orange-50 to-pink-50 p-8 flex items-center justify-center h-32 sm:h-48">
+                        <div class="text-4xl sm:text-6xl">📊</div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3
+                            class="text-base sm:text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">
+                            Dashboard</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-4">Carga dinámica de salidas con datos reales</p>
+                        <div class="flex items-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm">
+                            <span>Abrir vista</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="crear-salida.html" target="_blank"
+                    class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div
+                        class="bg-gradient-to-br from-green-50 to-emerald-50 p-8 flex items-center justify-center h-32 sm:h-48">
+                        <div class="text-4xl sm:text-6xl">➕</div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3
+                            class="text-base sm:text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">
+                            Crear Salida</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-4">Flujo de 2 pasos con creación real</p>
+                        <div class="flex items-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm">
+                            <span>Abrir vista</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="unirse-salida.html" target="_blank"
+                    class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div
+                        class="bg-gradient-to-br from-blue-50 to-cyan-50 p-8 flex items-center justify-center h-32 sm:h-48">
+                        <div class="text-4xl sm:text-6xl">🔗</div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3
+                            class="text-base sm:text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">
+                            Unirse</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-4">Código de 6 dígitos con auto-submit</p>
+                        <div class="flex items-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm">
+                            <span>Abrir vista</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="detalle-salida.html?id=salida_1" target="_blank"
+                    class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div
+                        class="bg-gradient-to-br from-yellow-50 to-orange-50 p-8 flex items-center justify-center h-32 sm:h-48">
+                        <div class="text-4xl sm:text-6xl">📋</div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3
+                            class="text-base sm:text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">
+                            Detalle Salida</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-4">Vista completa con miembros y gastos</p>
+                        <div class="flex items-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm">
+                            <span>Abrir vista</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="agregar-gasto.html?id=salida_1" target="_blank"
+                    class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div
+                        class="bg-gradient-to-br from-red-50 to-pink-50 p-8 flex items-center justify-center h-32 sm:h-48">
+                        <div class="text-4xl sm:text-6xl">💰</div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3
+                            class="text-base sm:text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">
+                            Agregar Gasto</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-4">Formulario con upload de imagen</p>
+                        <div class="flex items-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm">
+                            <span>Abrir vista</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="liquidacion.html?id=salida_1" target="_blank"
+                    class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div
+                        class="bg-gradient-to-br from-teal-50 to-cyan-50 p-8 flex items-center justify-center h-32 sm:h-48">
+                        <div class="text-4xl sm:text-6xl">💸</div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3
+                            class="text-base sm:text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">
+                            Liquidación</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-4">Resumen optimizado de pagos</p>
+                        <div class="flex items-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm">
+                            <span>Abrir vista</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="historial.html" target="_blank"
+                    class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div
+                        class="bg-gradient-to-br from-gray-50 to-slate-50 p-8 flex items-center justify-center h-32 sm:h-48">
+                        <div class="text-4xl sm:text-6xl">🕐</div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3
+                            class="text-base sm:text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">
+                            Historial</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-4">Búsqueda y filtros avanzados</p>
+                        <div class="flex items-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm">
+                            <span>Abrir vista</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="estadisticas.html" target="_blank"
+                    class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div
+                        class="bg-gradient-to-br from-violet-50 to-purple-50 p-8 flex items-center justify-center h-32 sm:h-48">
+                        <div class="text-4xl sm:text-6xl">📈</div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3
+                            class="text-base sm:text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">
+                            Estadísticas</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-4">Análisis y gráficos de gastos</p>
+                        <div class="flex items-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm">
+                            <span>Abrir vista</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="perfil.html" target="_blank"
+                    class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div
+                        class="bg-gradient-to-br from-pink-50 to-rose-50 p-8 flex items-center justify-center h-32 sm:h-48">
+                        <div class="text-4xl sm:text-6xl">👤</div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3
+                            class="text-base sm:text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">
+                            Perfil</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-4">Información y estadísticas del usuario</p>
+                        <div class="flex items-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm">
+                            <span>Abrir vista</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="configuracion.html" target="_blank"
+                    class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                    <div
+                        class="bg-gradient-to-br from-emerald-50 to-teal-50 p-8 flex items-center justify-center h-32 sm:h-48">
+                        <div class="text-4xl sm:text-6xl">⚙️</div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3
+                            class="text-base sm:text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">
+                            Configuración</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-4">Preferencias y ajustes de la app</p>
+                        <div class="flex items-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm">
+                            <span>Abrir vista</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 mb-8">
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-6">✨ Nuevas Características</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <div class="flex items-start gap-4">
+                    <div
+                        class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-indigo-600" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-sm sm:text-base text-gray-800 mb-1">Funcionalidad Completa</h3>
+                        <p class="text-xs sm:text-sm text-gray-600">Todas las acciones funcionan con localStorage</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                    <div
+                        class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-green-100 to-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-green-600" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-sm sm:text-base text-gray-800 mb-1">Sistema de Modales</h3>
+                        <p class="text-xs sm:text-sm text-gray-600">Modales bonitos en lugar de alerts</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                    <div
+                        class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-100 to-cyan-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-sm sm:text-base text-gray-800 mb-1">100% Responsive</h3>
+                        <p class="text-xs sm:text-sm text-gray-600">Optimizado para todos los tamaños móviles</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                    <div
+                        class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-orange-100 to-pink-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-orange-600" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-sm sm:text-base text-gray-800 mb-1">Animaciones Mejoradas</h3>
+                        <p class="text-xs sm:text-sm text-gray-600">Transiciones suaves y efectos premium</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div
+            class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl shadow-xl p-6 sm:p-8 text-white text-center">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4">¿Listo para probar?</h2>
+            <p class="text-white/90 mb-6 text-sm sm:text-base">Explora todas las vistas y funcionalidades de la
+                aplicación</p>
+            <a href="index.html"
+                class="inline-block bg-white text-indigo-600 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold hover:bg-gray-100 transition-all text-sm sm:text-base">
+                Comenzar ahora
+            </a>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-8 sm:mt-12 py-6 sm:py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-gray-600 text-sm sm:text-base">
+                Desarrollado con ❤️ usando <span class="font-semibold text-indigo-600">Tailwind CSS</span> y <span
+                    class="font-semibold text-indigo-600">JavaScript</span>
+            </p>
+            <p class="text-xs sm:text-sm text-gray-500 mt-2">
+                Sin conflictos, solo buenos momentos 🎉
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

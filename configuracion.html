@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - Salidas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="px-4 sm:px-6 py-4 flex items-center gap-4">
+            <a href="perfil.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors">
+                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </a>
+            <h1 class="text-xl sm:text-2xl font-bold text-gray-800">Configuración</h1>
+        </div>
+    </header>
+
+    <main class="px-4 sm:px-6 py-6 pb-24">
+        <!-- Preferences -->
+        <div class="bg-white rounded-2xl shadow-lg p-5 sm:p-6 mb-6">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">Preferencias</h2>
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-semibold text-gray-800">Notificaciones</p>
+                        <p class="text-sm text-gray-600">Recibir alertas de nuevos gastos</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" checked class="sr-only peer">
+                        <div
+                            class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600">
+                        </div>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-semibold text-gray-800">Sonido</p>
+                        <p class="text-sm text-gray-600">Sonidos de la aplicación</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" checked class="sr-only peer">
+                        <div
+                            class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600">
+                        </div>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-semibold text-gray-800">Modo oscuro</p>
+                        <p class="text-sm text-gray-600">Tema oscuro de la app</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" class="sr-only peer">
+                        <div
+                            class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600">
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Currency & Language -->
+        <div class="bg-white rounded-2xl shadow-lg p-5 sm:p-6 mb-6">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">Regional</h2>
+            <div class="space-y-3">
+                <button onclick="cambiarMoneda()"
+                    class="w-full flex items-center justify-between p-4 rounded-xl hover:bg-gray-50 transition-colors">
+                    <div>
+                        <p class="font-semibold text-gray-800 text-left">Moneda</p>
+                        <p class="text-sm text-gray-600 text-left">Dólar (USD)</p>
+                    </div>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+
+                <button onclick="cambiarIdioma()"
+                    class="w-full flex items-center justify-between p-4 rounded-xl hover:bg-gray-50 transition-colors">
+                    <div>
+                        <p class="font-semibold text-gray-800 text-left">Idioma</p>
+                        <p class="text-sm text-gray-600 text-left">Español</p>
+                    </div>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Data & Privacy -->
+        <div class="bg-white rounded-2xl shadow-lg p-5 sm:p-6 mb-6">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">Datos y privacidad</h2>
+            <div class="space-y-2">
+                <button onclick="limpiarCache()"
+                    class="w-full flex items-center gap-3 p-4 rounded-xl hover:bg-gray-50 transition-colors text-left">
+                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                        </path>
+                    </svg>
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">Limpiar caché</p>
+                        <p class="text-sm text-gray-600">Eliminar datos temporales</p>
+                    </div>
+                </button>
+
+                <button onclick="borrarDatos()"
+                    class="w-full flex items-center gap-3 p-4 rounded-xl hover:bg-red-50 transition-colors text-left">
+                    <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                        </path>
+                    </svg>
+                    <div class="flex-1">
+                        <p class="font-semibold text-red-600">Borrar todos los datos</p>
+                        <p class="text-sm text-gray-600">Eliminar todas las salidas y gastos</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- About -->
+        <div class="bg-white rounded-2xl shadow-lg p-5 sm:p-6 mb-6">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">Acerca de</h2>
+            <div class="space-y-2">
+                <button onclick="verAyuda()"
+                    class="w-full flex items-center justify-between p-4 rounded-xl hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                        <span class="font-semibold text-gray-800">Centro de ayuda</span>
+                    </div>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+
+                <button onclick="verTerminos()"
+                    class="w-full flex items-center justify-between p-4 rounded-xl hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                            </path>
+                        </svg>
+                        <span class="font-semibold text-gray-800">Términos y condiciones</span>
+                    </div>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+
+                <button onclick="verPrivacidad()"
+                    class="w-full flex items-center justify-between p-4 rounded-xl hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                            </path>
+                        </svg>
+                        <span class="font-semibold text-gray-800">Política de privacidad</span>
+                    </div>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+
+                <div class="p-4 text-center">
+                    <p class="text-sm text-gray-600">Versión 2.0.0</p>
+                    <p class="text-xs text-gray-500 mt-1">© 2025 Salidas App</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        function cambiarMoneda() {
+            ModalManager.error('Función no disponible', 'El cambio de moneda estará disponible próximamente');
+        }
+
+        function cambiarIdioma() {
+            ModalManager.error('Función no disponible', 'El cambio de idioma estará disponible próximamente');
+        }
+
+        function limpiarCache() {
+            ModalManager.confirm(
+                '¿Limpiar caché?',
+                'Se eliminarán los datos temporales de la aplicación',
+                () => {
+                    ModalManager.success('¡Listo!', 'El caché ha sido limpiado');
+                }
+            );
+        }
+
+        function borrarDatos() {
+            ModalManager.confirm(
+                '⚠️ ¿Borrar todos los datos?',
+                'Esta acción eliminará TODAS tus salidas y gastos. Esta acción no se puede deshacer.',
+                () => {
+                    localStorage.clear();
+                    ModalManager.success(
+                        'Datos eliminados',
+                        'Todos los datos han sido borrados',
+                        () => {
+                            window.location.href = 'index.html';
+                        }
+                    );
+                }
+            );
+        }
+
+        function verAyuda() {
+            ModalManager.error('Centro de ayuda', 'El centro de ayuda estará disponible próximamente');
+        }
+
+        function verTerminos() {
+            ModalManager.error('Términos y condiciones', 'Los términos y condiciones estarán disponibles próximamente');
+        }
+
+        function verPrivacidad() {
+            ModalManager.error('Política de privacidad', 'La política de privacidad estará disponible próximamente');
+        }
+    </script>
+</body>
+
+</html>

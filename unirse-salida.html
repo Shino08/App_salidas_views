@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unirse a salida - Salidas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="px-4 sm:px-6 py-4 flex items-center gap-4">
+            <a href="dashboard.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors">
+                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </a>
+            <h1 class="text-lg sm:text-xl font-bold text-gray-800">Unirse a salida</h1>
+        </div>
+    </header>
+
+    <main class="px-4 sm:px-6 py-8">
+        <div class="flex justify-center mb-8">
+            <div
+                class="w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-green-400 to-emerald-500 rounded-3xl flex items-center justify-center shadow-2xl transform -rotate-6 hover:rotate-0 transition-transform duration-300">
+                <svg class="w-12 h-12 sm:w-16 sm:h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="text-center mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Ingresa el código</h2>
+            <p class="text-gray-600">Pídele el código de invitación al creador del grupo</p>
+        </div>
+
+        <form onsubmit="handleJoin(event)" class="mb-8">
+            <div class="flex gap-2 justify-center mb-6">
+                <input type="text" maxlength="1"
+                    class="code-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-colors uppercase"
+                    oninput="moveToNext(this, 0)">
+                <input type="text" maxlength="1"
+                    class="code-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-colors uppercase"
+                    oninput="moveToNext(this, 1)">
+                <input type="text" maxlength="1"
+                    class="code-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-colors uppercase"
+                    oninput="moveToNext(this, 2)">
+                <input type="text" maxlength="1"
+                    class="code-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-colors uppercase"
+                    oninput="moveToNext(this, 3)">
+                <input type="text" maxlength="1"
+                    class="code-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-colors uppercase"
+                    oninput="moveToNext(this, 4)">
+                <input type="text" maxlength="1"
+                    class="code-input w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold bg-white border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-colors uppercase"
+                    oninput="moveToNext(this, 5)">
+            </div>
+
+            <button type="submit"
+                class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 sm:py-4 rounded-2xl font-semibold text-base sm:text-lg shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300">
+                Unirse al grupo
+            </button>
+        </form>
+
+        <div class="flex items-center gap-4 mb-8">
+            <div class="flex-1 h-px bg-gray-300"></div>
+            <span class="text-sm text-gray-500 font-medium">O</span>
+            <div class="flex-1 h-px bg-gray-300"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg p-5 sm:p-6 mb-6">
+            <div class="flex items-center gap-4 mb-4">
+                <div
+                    class="w-12 h-12 bg-gradient-to-br from-purple-400 to-pink-500 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z">
+                        </path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-gray-800">Escanear código QR</h3>
+                    <p class="text-sm text-gray-600">Usa la cámara para escanear</p>
+                </div>
+            </div>
+            <button
+                onclick="ModalManager.error('Función no disponible', 'El escaneo QR estará disponible próximamente')"
+                class="w-full bg-gradient-to-br from-purple-100 to-pink-100 text-purple-700 py-3 rounded-xl font-semibold hover:from-purple-200 hover:to-pink-200 transition-all">
+                Abrir cámara
+            </button>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        function moveToNext(input, index) {
+            const inputs = document.querySelectorAll('.code-input');
+            if (input.value && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+            if (index === inputs.length - 1 && input.value) {
+                // Auto submit when all filled
+                const code = Array.from(inputs).map(i => i.value).join('');
+                if (code.length === 6) {
+                    handleJoinWithCode(code);
+                }
+            }
+        }
+
+        function handleJoin(event) {
+            event.preventDefault();
+            const inputs = document.querySelectorAll('.code-input');
+            const code = Array.from(inputs).map(i => i.value).join('').toUpperCase();
+            handleJoinWithCode(code);
+        }
+
+        function handleJoinWithCode(code) {
+            if (code.length !== 6) {
+                ModalManager.error('Código incompleto', 'Por favor ingresa los 6 caracteres del código');
+                return;
+            }
+
+            const salida = app.joinSalida(code);
+
+            if (salida) {
+                ModalManager.success(
+                    '¡Te has unido!',
+                    `Ahora eres parte de "${salida.nombre}"`,
+                    () => {
+                        window.location.href = `detalle-salida.html?id=${salida.id}`;
+                    }
+                );
+            } else {
+                ModalManager.error('Código inválido', 'No se encontró ninguna salida con ese código');
+            }
+        }
+
+        // Focus first input on load
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.code-input').focus();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquidación - Salidas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="px-4 sm:px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <button onclick="goBack()"
+                    class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors">
+                    <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                        </path>
+                    </svg>
+                </button>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-gray-800">Resumen de liquidación</h1>
+                    <p class="text-xs text-gray-500" id="salidaNombre"></p>
+                </div>
+            </div>
+            <button onclick="compartirResumen()"
+                class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors">
+                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="px-4 sm:px-6 py-6 pb-24">
+        <!-- Summary Stats -->
+        <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl shadow-xl p-5 sm:p-6 text-white mb-6">
+            <div class="grid grid-cols-3 gap-4">
+                <div>
+                    <p class="text-xs text-white/80 mb-1">Total</p>
+                    <p class="text-xl sm:text-2xl font-bold" id="totalGastado">$0</p>
+                </div>
+                <div>
+                    <p class="text-xs text-white/80 mb-1">Por persona</p>
+                    <p class="text-xl sm:text-2xl font-bold" id="porPersona">$0</p>
+                </div>
+                <div>
+                    <p class="text-xs text-white/80 mb-1">Gastos</p>
+                    <p class="text-xl sm:text-2xl font-bold" id="totalGastos">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Who Owes Who -->
+        <div class="mb-6">
+            <h2 class="text-lg sm:text-xl font-bold text-gray-800 mb-4">¿Quién debe a quién?</h2>
+            <div id="pagosContainer" class="space-y-3">
+                <!-- Payments will be loaded here -->
+            </div>
+            <div id="noPagos" class="hidden text-center py-12 bg-white rounded-2xl">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">¡Todo liquidado!</h3>
+                <p class="text-gray-600">No hay pagos pendientes</p>
+            </div>
+        </div>
+
+        <!-- Balance per Person -->
+        <div class="mb-6">
+            <h2 class="text-lg sm:text-xl font-bold text-gray-800 mb-4">Balance por persona</h2>
+            <div id="balancesContainer" class="space-y-3">
+                <!-- Balances will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Expense Breakdown -->
+        <div class="mb-6">
+            <h2 class="text-lg sm:text-xl font-bold text-gray-800 mb-4">Desglose de gastos</h2>
+            <div id="gastosContainer" class="space-y-3">
+                <!-- Expenses will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Info Card -->
+        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 border-2 border-blue-200 rounded-2xl p-4 sm:p-5 mb-6">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="font-semibold text-sm sm:text-base text-gray-800 mb-1">Liquidación optimizada</p>
+                    <p class="text-xs sm:text-sm text-gray-600">Los pagos han sido calculados de forma óptima para
+                        minimizar el número de transacciones necesarias.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Close Outing Button -->
+        <button onclick="cerrarSalida()"
+            class="w-full bg-gradient-to-r from-red-500 to-pink-500 text-white py-3 sm:py-4 rounded-2xl font-semibold hover:shadow-lg transition-all">
+            Cerrar salida
+        </button>
+    </main>
+
+    <!-- Payment Confirmation Modal -->
+    <div id="paymentModal"
+        class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-8 transform transition-all">
+            <div class="text-center mb-6">
+                <div
+                    class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Confirmar pago</h2>
+                <p class="text-gray-600" id="paymentDetails"></p>
+            </div>
+            <div class="space-y-3">
+                <button onclick="confirmarPago()"
+                    class="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                    Marcar como pagado
+                </button>
+                <button onclick="ModalManager.hide('paymentModal')"
+                    class="w-full bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-all">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        let currentSalida = null;
+        let salidaId = null;
+        let balance = null;
+        let selectedPayment = null;
+
+        function loadLiquidacion() {
+            const urlParams = new URLSearchParams(window.location.search);
+            salidaId = urlParams.get('id');
+
+            if (!salidaId) {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            currentSalida = app.getSalidaById(salidaId);
+
+            if (!currentSalida) {
+                ModalManager.error('Salida no encontrada', 'No se pudo cargar la información', () => {
+                    window.location.href = 'dashboard.html';
+                });
+                return;
+            }
+
+            balance = app.calculateBalance(salidaId);
+
+            // Update header
+            document.getElementById('salidaNombre').textContent = currentSalida.nombre;
+
+            // Update stats
+            document.getElementById('totalGastado').textContent = `$${balance.totalGastado.toFixed(2)}`;
+            document.getElementById('porPersona').textContent = `$${balance.porPersona.toFixed(2)}`;
+            document.getElementById('totalGastos').textContent = currentSalida.gastos.length;
+
+            // Load payments
+            loadPayments();
+
+            // Load balances
+            loadBalances();
+
+            // Load expenses
+            loadExpenses();
+        }
+
+        function loadPayments() {
+            const container = document.getElementById('pagosContainer');
+            const noPagos = document.getElementById('noPagos');
+
+            if (balance.pagos.length === 0) {
+                container.classList.add('hidden');
+                noPagos.classList.remove('hidden');
+            } else {
+                container.classList.remove('hidden');
+                noPagos.classList.add('hidden');
+
+                container.innerHTML = balance.pagos.map((pago, index) => `
+                    <div class="bg-white rounded-2xl shadow-lg p-4 sm:p-5">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br ${pago.de.color} flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                                ${pago.de.avatar}
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-800">${pago.de.nombre}</p>
+                                <p class="text-sm text-gray-600">debe pagar a</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br ${pago.para.color} flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                                ${pago.para.avatar}
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">Monto a pagar</p>
+                                <p class="text-2xl font-bold text-gray-800">$${pago.monto.toFixed(2)}</p>
+                            </div>
+                            <button onclick="marcarPago(${index})" class="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-xl font-semibold hover:shadow-lg transition-all text-sm sm:text-base">
+                                Marcar como pagado
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadBalances() {
+            const container = document.getElementById('balancesContainer');
+            container.innerHTML = balance.balances.map(miembro => {
+                const balanceText = miembro.balance < 0
+                    ? `Debe $${Math.abs(miembro.balance).toFixed(2)}`
+                    : miembro.balance > 0
+                        ? `Le deben $${miembro.balance.toFixed(2)}`
+                        : 'Al día';
+
+                const balanceColor = miembro.balance < 0 ? 'text-red-600' : miembro.balance > 0 ? 'text-green-600' : 'text-gray-600';
+                const bgColor = miembro.balance < 0 ? 'bg-red-50' : miembro.balance > 0 ? 'bg-green-50' : 'bg-gray-50';
+
+                return `
+                    <div class="bg-white rounded-2xl shadow-lg p-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br ${miembro.color} flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                                ${miembro.avatar}
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-800">${miembro.nombre}</p>
+                                <p class="text-sm text-gray-600">Pagó $${miembro.pagado.toFixed(2)} • Debe $${miembro.debe.toFixed(2)}</p>
+                            </div>
+                            <div class="${bgColor} px-3 sm:px-4 py-2 rounded-xl">
+                                <p class="text-sm sm:text-base font-semibold ${balanceColor}">${balanceText}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function loadExpenses() {
+            const container = document.getElementById('gastosContainer');
+            container.innerHTML = currentSalida.gastos.map(gasto => {
+                const pagador = currentSalida.miembros.find(m => m.id === gasto.pagadoPor);
+                const fecha = new Date(gasto.fecha);
+                const fechaStr = fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+
+                return `
+                    <div class="bg-white rounded-2xl shadow-lg p-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold text-gray-800 mb-1">${gasto.descripcion}</p>
+                                <p class="text-sm text-gray-600">Pagado por ${pagador ? pagador.nombre : 'Desconocido'}</p>
+                                <p class="text-xs text-gray-500 mt-1">${fechaStr}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xl font-bold text-gray-800">$${gasto.monto.toFixed(2)}</p>
+                                <p class="text-xs text-gray-500">$${(gasto.monto / currentSalida.miembros.length).toFixed(2)} c/u</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function marcarPago(index) {
+            selectedPayment = balance.pagos[index];
+            document.getElementById('paymentDetails').textContent =
+                `${selectedPayment.de.nombre} pagará $${selectedPayment.monto.toFixed(2)} a ${selectedPayment.para.nombre}`;
+            ModalManager.show('paymentModal');
+        }
+
+        function confirmarPago() {
+            ModalManager.hide('paymentModal');
+            ModalManager.success(
+                '¡Pago registrado!',
+                'El pago ha sido marcado como completado',
+                () => {
+                    // In a real app, this would update the payment status
+                    loadLiquidacion();
+                }
+            );
+        }
+
+        function compartirResumen() {
+            let texto = `📊 Resumen de "${currentSalida.nombre}"\n\n`;
+            texto += `💰 Total gastado: $${balance.totalGastado.toFixed(2)}\n`;
+            texto += `👥 Por persona: $${balance.porPersona.toFixed(2)}\n\n`;
+
+            if (balance.pagos.length > 0) {
+                texto += `💸 Pagos pendientes:\n`;
+                balance.pagos.forEach(pago => {
+                    texto += `• ${pago.de.nombre} → ${pago.para.nombre}: $${pago.monto.toFixed(2)}\n`;
+                });
+            } else {
+                texto += `✅ ¡Todo liquidado!\n`;
+            }
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Resumen de liquidación',
+                    text: texto
+                }).catch(() => {
+                    navigator.clipboard.writeText(texto).then(() => {
+                        ModalManager.success('¡Copiado!', 'El resumen ha sido copiado al portapapeles');
+                    });
+                });
+            } else {
+                navigator.clipboard.writeText(texto).then(() => {
+                    ModalManager.success('¡Copiado!', 'El resumen ha sido copiado al portapapeles');
+                });
+            }
+        }
+
+        function cerrarSalida() {
+            ModalManager.confirm(
+                '¿Cerrar salida?',
+                'Esta acción marcará la salida como finalizada. ¿Deseas continuar?',
+                () => {
+                    currentSalida.estado = 'finalizada';
+                    app.saveSalidas();
+                    ModalManager.success(
+                        'Salida cerrada',
+                        'La salida ha sido marcada como finalizada',
+                        () => {
+                            window.location.href = 'dashboard.html';
+                        }
+                    );
+                }
+            );
+        }
+
+        function goBack() {
+            window.location.href = `detalle-salida.html?id=${salidaId}`;
+        }
+
+        window.addEventListener('DOMContentLoaded', loadLiquidacion);
+    </script>
+</body>
+
+</html>
